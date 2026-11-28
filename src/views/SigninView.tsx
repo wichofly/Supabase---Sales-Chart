@@ -2,7 +2,7 @@ import { useActionState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
-function SigninView() {
+function SignInView() {
   const { session, signInUser } = useAuth();
   const navigate = useNavigate();
   const [errorMessage, submitAction, isPending] = useActionState(
@@ -89,7 +89,7 @@ function SigninView() {
               <p className="text-sm leading-6 text-gray-600">
                 Don't have an account yet?{' '}
                 <Link
-                  to="/sing-up"
+                  to="/sign-up"
                   className="rounded-sm font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
                 >
                   Sign up
@@ -157,4 +157,4 @@ function SigninView() {
   );
 }
 
-export default SigninView;
+export default SignInView;

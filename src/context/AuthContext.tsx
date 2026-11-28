@@ -27,8 +27,18 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
     return supabase.auth.signInWithPassword({ email, password });
   }
 
+  function signUpUser(email: string, password: string) {
+    return supabase.auth.signUp({ email, password });
+  }
+
+  function signOutUser() {
+    return supabase.auth.signOut();
+  }
+
   return (
-    <AuthContext.Provider value={{ session, signInUser }}>
+    <AuthContext.Provider
+      value={{ session, signInUser, signUpUser, signOutUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

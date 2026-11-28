@@ -1,4 +1,9 @@
-import type { AuthTokenResponsePassword, Session } from '@supabase/supabase-js';
+import type {
+  AuthError,
+  AuthResponse,
+  AuthTokenResponsePassword,
+  Session,
+} from '@supabase/supabase-js';
 import { createContext, useContext } from 'react';
 
 type AuthContextValue = {
@@ -8,6 +13,8 @@ type AuthContextValue = {
     email: string,
     password: string,
   ) => Promise<AuthTokenResponsePassword>;
+  signUpUser: (email: string, password: string) => Promise<AuthResponse>;
+  signOutUser: () => Promise<{ error: AuthError | null }>;
 };
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
