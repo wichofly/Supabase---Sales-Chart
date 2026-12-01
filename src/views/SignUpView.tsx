@@ -1,6 +1,6 @@
+import { useActionState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
-import { useActionState } from 'react';
 
 const SignUpView = () => {
   const { session, signUpUser } = useAuth();
