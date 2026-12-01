@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
 function Header() {
-  const { signOutUser } = useAuth();
+  const { signOutUser, session } = useAuth();
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const email = session?.user.email;
 
   async function handleSignOut() {
     setErrorMessage(null);
@@ -30,20 +31,30 @@ function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 z-10 flex h-16 w-full items-center justify-between gap-3 bg-emerald-600 px-4 shadow-sm sm:px-6 lg:px-8">
-      <h1 className="min-w-0 text-base leading-tight font-bold text-white sm:text-xl">
+    <header className="fixed top-0 left-0 z-10 flex h-20 w-full items-center justify-between gap-3 bg-emerald-600 px-4 shadow-sm sm:px-6 lg:px-8">
+      <h1 className="min-w-0 flex-1 text-base leading-tight font-bold text-white sm:text-xl">
         Sales Team Dashboard
       </h1>
-      <button
-        type="button"
-        onClick={handleSignOut}
-        disabled={isSigningOut}
-        aria-busy={isSigningOut}
-        aria-describedby={errorMessage ? 'signout-error' : undefined}
-        className="min-h-10 shrink-0 cursor-pointer rounded-md border border-white/50 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/90 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60 sm:px-4"
-      >
-        {isSigningOut ? 'Signing out...' : 'Sign out'}
-      </button>
+      <div className="flex min-w-0 max-w-[50%] flex-col items-end gap-1">
+        <button
+          type="button"
+          onClick={handleSignOut}
+          disabled={isSigningOut}
+          aria-busy={isSigningOut}
+          aria-describedby={errorMessage ? 'signout-error' : undefined}
+          className="min-h-10 shrink-0 cursor-pointer rounded-md border border-white/50 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/90 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60 sm:px-4"
+        >
+          {isSigningOut ? 'Signing out...' : 'Sign out'}
+        </button>
+        {email && (
+          <p
+            className="max-w-full truncate text-sm leading-5 text-white/90"
+            title={email}
+          >
+            Logged in as: {email}
+          </p>
+        )}
+      </div>
 
       {errorMessage && (
         <p

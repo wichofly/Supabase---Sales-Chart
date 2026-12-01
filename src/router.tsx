@@ -17,7 +17,7 @@ export const router = createBrowserRouter([
   {
     path: '/dashboard',
     element: (
-      <div className="min-h-screen pt-16">
+      <div className="min-h-screen pt-20">
         <Header />
         <Dashboard />
       </div>
