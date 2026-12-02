@@ -21,7 +21,7 @@ function Header() {
         return;
       }
 
-      await navigate('/', { replace: true });
+      await navigate('/sign-in', { replace: true });
     } catch (error) {
       console.error('Unexpected error during sign-out:', error);
       setErrorMessage('Failed to sign out. Please try again.');
@@ -32,7 +32,7 @@ function Header() {
 
   return (
     <header className="fixed top-0 left-0 z-10 flex h-20 w-full items-center justify-between gap-3 bg-emerald-600 px-4 shadow-sm sm:px-6 lg:px-8">
-      <h1 className="min-w-0 flex-1 text-base leading-tight font-bold text-white sm:text-xl">
+      <h1 className="min-w-0 flex-1 text-2xl leading-tight font-bold text-white sm:text-xl">
         Sales Team Dashboard
       </h1>
       <div className="flex min-w-0 max-w-[50%] flex-col items-end gap-1">

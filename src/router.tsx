@@ -1,12 +1,17 @@
 import { createBrowserRouter } from 'react-router-dom';
 import Header from './components/Header';
 import Dashboard from './routes/Dashboard';
+import RootRedirect from './routes/RootRedirect';
 import SignInView from './views/SignInView';
 import SignUpView from './views/SignUpView';
 
 export const router = createBrowserRouter([
   {
     path: '/',
+    element: <RootRedirect />,
+  },
+  {
+    path: '/sign-in',
     element: <SignInView />,
   },
   {

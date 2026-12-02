@@ -89,7 +89,7 @@ const SignUpView = () => {
               <p className="text-sm leading-6 text-gray-600">
                 If you have an account, go back to{' '}
                 <Link
-                  to="/"
+                  to="/sign-in"
                   className="rounded-sm font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
                 >
                   Sign In
