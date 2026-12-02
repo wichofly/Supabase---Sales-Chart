@@ -12,7 +12,7 @@ import Form from '../components/Form';
 import type { SalesMetric } from '../types/sales';
 import { supabase } from '../utils/supabase';
 
-function Dashboard() {
+function DashboardView() {
   const [metrics, setMetrics] = useState<SalesMetric[]>([]);
 
   useEffect(() => {
@@ -95,4 +95,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;
+export default DashboardView;

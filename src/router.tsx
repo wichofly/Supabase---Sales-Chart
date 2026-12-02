@@ -1,7 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom';
 import Header from './components/Header';
-import Dashboard from './routes/Dashboard';
+import ProtectedRoute from './routes/ProtectedRoute';
 import RootRedirect from './routes/RootRedirect';
+import DashboardView from './views/DashboardView';
 import SignInView from './views/SignInView';
 import SignUpView from './views/SignUpView';
 
@@ -22,10 +23,12 @@ export const router = createBrowserRouter([
   {
     path: '/dashboard',
     element: (
-      <div className="min-h-screen pt-20">
-        <Header />
-        <Dashboard />
-      </div>
+      <ProtectedRoute>
+        <div className="min-h-screen pt-20">
+          <Header />
+          <DashboardView />
+        </div>
+      </ProtectedRoute>
     ),
   },
 ]);
