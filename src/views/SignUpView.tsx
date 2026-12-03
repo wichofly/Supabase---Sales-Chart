@@ -97,24 +97,6 @@ const SignUpView = () => {
               </p>
             </div>
 
-            {/* <div className="space-y-2">
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                id="name"
-                autoComplete="name"
-                placeholder="Enter your name"
-                className="min-h-12 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-3 text-base text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-gray-100"
-                disabled={isPending}
-              />
-            </div> */}
-
             <div className="space-y-2">
               <label
                 htmlFor="email"
@@ -150,24 +132,6 @@ const SignUpView = () => {
                 disabled={isPending}
               />
             </div>
-
-            {/* <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Confirm password
-              </label>
-              <input
-                type="password"
-                name="confirmPassword"
-                id="confirmPassword"
-                autoComplete="current-password"
-                placeholder="Confirm your password"
-                className="min-h-12 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-3 text-base text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-gray-100"
-                disabled={isPending}
-              />
-            </div> */}
 
             <button
               type="submit"
