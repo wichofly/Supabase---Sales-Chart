@@ -51,7 +51,7 @@ function Header() {
             className="max-w-full truncate text-sm leading-5 text-white/90"
             title={email}
           >
-            Logged in as: {email}
+            Logged in as: <span className="font-medium">{email}</span>
           </p>
         )}
       </div>
