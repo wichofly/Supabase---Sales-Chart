@@ -52,6 +52,7 @@ const SignUpView = () => {
       );
 
       if (signUpError) {
+        console.error('Supabase sign-up error:', signUpError);
         return signUpError.message;
       }
 
