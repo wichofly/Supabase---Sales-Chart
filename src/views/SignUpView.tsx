@@ -1,10 +1,16 @@
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+
+const roleOptions = [
+  { value: 'admin', label: 'Admin' },
+  { value: 'rep', label: 'Sales Rep' },
+];
 
 const SignUpView = () => {
   const { session, signUpUser } = useAuth();
   const navigate = useNavigate();
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, submitAction, isPending] = useActionState(
     handleSignUp,
     null,
@@ -14,8 +20,16 @@ const SignUpView = () => {
     _previousError: string | null,
     formData: FormData,
   ): Promise<string | null> {
+    setSuccessMessage(null);
+
+    const name = formData.get('name');
     const email = formData.get('email');
     const password = formData.get('password');
+    const accountType = formData.get('account-type');
+
+    if (typeof name !== 'string' || name.trim() === '') {
+      return 'Please enter the name.';
+    }
 
     if (typeof email !== 'string' || email.trim() === '') {
       return 'Please enter the email.';
@@ -25,10 +39,16 @@ const SignUpView = () => {
       return 'Please enter the password.';
     }
 
+    if (accountType !== 'admin' && accountType !== 'rep') {
+      return 'Please select a valid account type.';
+    }
+
     try {
       const { data, error: signUpError } = await signUpUser(
+        name.trim(),
         email.trim(),
         password,
+        accountType,
       );
 
       if (signUpError) {
@@ -36,7 +56,10 @@ const SignUpView = () => {
       }
 
       if (!data.session) {
-        return 'Sign-up did not create a session. Please try again.';
+        setSuccessMessage(
+          'Check your email to confirm your account, then sign in.',
+        );
+        return null;
       }
 
       console.log('Supabase sign-up success. User:', data.user);
@@ -74,7 +97,7 @@ const SignUpView = () => {
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
           <form
             action={submitAction}
-            aria-labelledby="signin-title"
+            aria-labelledby="signup-title"
             aria-describedby={errorMessage ? 'signup-error' : undefined}
             aria-busy={isPending}
             className="space-y-6"
@@ -95,6 +118,24 @@ const SignUpView = () => {
                   Sign In
                 </Link>
               </p>
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Name
+              </label>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                autoComplete="name"
+                placeholder="Enter your name"
+                className="min-h-12 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-3 text-base text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-gray-100"
+                disabled={isPending}
+              />
             </div>
 
             <div className="space-y-2">
@@ -126,12 +167,38 @@ const SignUpView = () => {
                 type="password"
                 name="password"
                 id="password"
-                autoComplete="current-password"
+                autoComplete="new-password"
                 placeholder="Enter your password"
                 className="min-h-12 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-3 text-base text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-gray-100"
                 disabled={isPending}
               />
             </div>
+
+            <fieldset
+              className="min-w-0 disabled:opacity-60"
+              disabled={isPending}
+            >
+              <legend className="mb-3 text-sm font-medium text-gray-700">
+                Select your role
+              </legend>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {roleOptions.map(({ value, label }) => (
+                  <label
+                    key={value}
+                    className="flex min-h-12 items-center gap-3 rounded-lg border border-gray-300 p-3 text-sm text-gray-800 shadow-sm has-checked:border-emerald-600 has-checked:bg-emerald-50 focus-within:ring-2 focus-within:ring-emerald-600/30"
+                  >
+                    <input
+                      type="radio"
+                      name="account-type"
+                      value={value}
+                      required
+                      className="size-4 accent-emerald-600 cursor-pointer"
+                    />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
             <button
               type="submit"
@@ -140,6 +207,15 @@ const SignUpView = () => {
             >
               {isPending ? 'Signing up...' : 'Sign up'}
             </button>
+
+            {successMessage && (
+              <p
+                role="status"
+                className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm leading-6 text-emerald-800"
+              >
+                {successMessage}
+              </p>
+            )}
 
             {errorMessage && (
               <div

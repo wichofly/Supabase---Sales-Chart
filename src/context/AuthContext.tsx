@@ -27,8 +27,22 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
     return supabase.auth.signInWithPassword({ email, password });
   }
 
-  function signUpUser(email: string, password: string) {
-    return supabase.auth.signUp({ email, password });
+  function signUpUser(
+    name: string,
+    email: string,
+    password: string,
+    accountType: 'admin' | 'rep',
+  ) {
+    return supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          name,
+          account_type: accountType,
+        },
+      },
+    });
   }
 
   function signOutUser() {

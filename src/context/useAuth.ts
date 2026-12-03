@@ -13,7 +13,12 @@ type AuthContextValue = {
     email: string,
     password: string,
   ) => Promise<AuthTokenResponsePassword>;
-  signUpUser: (email: string, password: string) => Promise<AuthResponse>;
+  signUpUser: (
+    name: string,
+    email: string,
+    password: string,
+    accountType: 'admin' | 'rep',
+  ) => Promise<AuthResponse>;
   signOutUser: () => Promise<{ error: AuthError | null }>;
 };
 
