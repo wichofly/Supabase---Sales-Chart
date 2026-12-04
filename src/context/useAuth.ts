@@ -5,6 +5,7 @@ import type {
   Session,
 } from '@supabase/supabase-js';
 import { createContext, useContext } from 'react';
+import type { UserSalesMetrics } from '../types/sales';
 
 type AuthContextValue = {
   // undefined: loading, null: signed out, Session: signed in.
@@ -20,6 +21,7 @@ type AuthContextValue = {
     accountType: 'admin' | 'rep',
   ) => Promise<AuthResponse>;
   signOutUser: () => Promise<{ error: AuthError | null }>;
+  users: UserSalesMetrics[];
 };
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
