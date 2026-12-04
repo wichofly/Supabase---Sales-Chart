@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type ReactNode } from 'react';
-import type { UserSalesMetrics } from '../types/sales';
+import type { UserProfile } from '../types/sales';
 import { supabase } from '../utils/supabase';
 import { AuthContext } from './useAuth';
 
@@ -10,7 +10,7 @@ type AuthContextProviderProps = {
 
 export function AuthContextProvider({ children }: AuthContextProviderProps) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
-  const [users, setUsers] = useState<UserSalesMetrics[]>([]);
+  const [users, setUsers] = useState<UserProfile[]>([]);
 
   useEffect(() => {
     // Supabase sends the initial session and any later auth changes.
@@ -34,7 +34,7 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
           .from('user_profiles')
           .select(`id, name, account_type`);
 
-        if (error) throw error.message;
+        if (error) throw error;
 
         console.log('Fetched users:', data);
         setUsers(data ?? []);

@@ -3,8 +3,8 @@ export type SalesMetric = {
   sum: number;
 };
 
-export type UserSalesMetrics = {
+export type UserProfile = {
   id: string;
-  name: string;
-  account_type: 'admin' | 'rep';
+  name: string | null;
+  account_type: string | null;
 };
