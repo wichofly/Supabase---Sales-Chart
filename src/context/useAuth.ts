@@ -18,7 +18,6 @@ type AuthContextValue = {
     name: string,
     email: string,
     password: string,
-    accountType: 'admin' | 'rep',
   ) => Promise<AuthResponse>;
   signOutUser: () => Promise<{ error: AuthError | null }>;
   users: UserProfile[];

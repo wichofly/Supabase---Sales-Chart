@@ -151,7 +151,7 @@ function DashboardView() {
         )}
       </section>
 
-      {metrics.length > 0 && <Form metrics={metrics} />}
+      <Form />
     </main>
   );
 }

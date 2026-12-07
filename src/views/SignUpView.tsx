@@ -2,11 +2,6 @@ import { useActionState, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
-const roleOptions = [
-  { value: 'admin', label: 'Admin' },
-  { value: 'rep', label: 'Sales Rep' },
-];
-
 const SignUpView = () => {
   const { session, signUpUser } = useAuth();
   const navigate = useNavigate();
@@ -25,7 +20,6 @@ const SignUpView = () => {
     const name = formData.get('name');
     const email = formData.get('email');
     const password = formData.get('password');
-    const accountType = formData.get('account-type');
 
     if (typeof name !== 'string' || name.trim() === '') {
       return 'Please enter the name.';
@@ -39,16 +33,11 @@ const SignUpView = () => {
       return 'Please enter the password.';
     }
 
-    if (accountType !== 'admin' && accountType !== 'rep') {
-      return 'Please select a valid account type.';
-    }
-
     try {
       const { data, error: signUpError } = await signUpUser(
         name.trim(),
         email.trim(),
         password,
-        accountType,
       );
 
       if (signUpError) {
@@ -174,32 +163,6 @@ const SignUpView = () => {
                 disabled={isPending}
               />
             </div>
-
-            <fieldset
-              className="min-w-0 disabled:opacity-60"
-              disabled={isPending}
-            >
-              <legend className="mb-3 text-sm font-medium text-gray-700">
-                Select your role
-              </legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {roleOptions.map(({ value, label }) => (
-                  <label
-                    key={value}
-                    className="flex min-h-12 items-center gap-3 rounded-lg border border-gray-300 p-3 text-sm text-gray-800 shadow-sm has-checked:border-emerald-600 has-checked:bg-emerald-50 focus-within:ring-2 focus-within:ring-emerald-600/30"
-                  >
-                    <input
-                      type="radio"
-                      name="account-type"
-                      value={value}
-                      required
-                      className="size-4 accent-emerald-600 cursor-pointer"
-                    />
-                    {label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
 
             <button
               type="submit"
