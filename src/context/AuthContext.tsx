@@ -12,8 +12,9 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [users, setUsers] = useState<UserProfile[]>([]);
 
+  // Listen for auth state changes and update the session state accordingly.
+  // Supabase sends the initial session and any later auth changes.
   useEffect(() => {
-    // Supabase sends the initial session and any later auth changes.
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, currentSession) => {
@@ -25,6 +26,7 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
     };
   }, []);
 
+  // Fetch users when the session changes (i.e., when a user signs in or out).
   useEffect(() => {
     if (!session) return;
 
