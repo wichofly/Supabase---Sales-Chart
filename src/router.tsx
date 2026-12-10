@@ -3,7 +3,7 @@ import Header from './components/Header';
 import ProtectedRoute from './routes/ProtectedRoute';
 import RootRedirect from './routes/RootRedirect';
 import DashboardView from './views/DashboardView';
-import SignInView from './views/SignInView';
+import SignInView from './views/SigninView';
 import SignUpView from './views/SignUpView';
 
 export const router = createBrowserRouter([
