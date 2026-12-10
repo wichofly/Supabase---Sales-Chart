@@ -22,9 +22,11 @@ function DashboardView() {
 
     async function fetchMetrics() {
       try {
-        const { data, error } = await supabase
-          .from('sales_deals')
-          .select('name, value.sum()');
+        const { data, error } = await supabase.from('sales_deals').select(
+          `value.sum(),
+           ...user_profiles!inner(name)
+          `,
+        );
 
         if (!isActive) {
           return;
