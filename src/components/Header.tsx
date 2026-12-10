@@ -3,11 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
 function Header() {
-  const { signOutUser, session } = useAuth();
+  const { signOutUser, session, users } = useAuth();
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const email = session?.user.email;
+
+  const currentUser = users.find((user) => user.id === session?.user.id);
+
+  const accountType = {
+    rep: 'Sales Rep',
+    admin: 'Admin',
+  };
+
+  const displayAccountType = currentUser?.account_type
+    ? accountType[currentUser.account_type as keyof typeof accountType]
+    : '';
 
   async function handleSignOut() {
     setErrorMessage(null);
@@ -46,12 +56,15 @@ function Header() {
         >
           {isSigningOut ? 'Signing out...' : 'Sign out'}
         </button>
-        {email && (
+        {currentUser?.name && (
           <p
             className="max-w-full truncate text-sm leading-5 text-white/90"
-            title={email}
+            // title={currentUser?.name}
           >
-            Logged in as: <span className="font-medium">{email}</span>
+            Logged in as:{' '}
+            <span className="font-medium">
+              {currentUser?.name} ({displayAccountType})
+            </span>
           </p>
         )}
       </div>
